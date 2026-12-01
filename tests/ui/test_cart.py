@@ -6,9 +6,12 @@ from pages.main_page import MainPage
 
 @allure.feature("UI Корзина")
 class TestCartUI:
+    """Набор UI-тестов для проверки функциональности корзины интернет-магазина."""
 
     @allure.title("Добавление товара в корзину и обновление счетчика в шапке")
     def test_add_product_to_cart(self, driver: WebDriver) -> None:
+        """Проверяет добавление первого товара с главной страницы и увеличение бейджа корзины до 1."""
+        main_page = MainPage(driver)
         main_page = MainPage(driver)
         main_page.open()
         main_page.add_first_product_to_cart()
@@ -18,10 +21,10 @@ class TestCartUI:
 
     @allure.title("Увеличение количества товара в корзине и пересчет итоговой цены")
     def test_increase_product_quantity_in_cart(self, driver: WebDriver) -> None:
+        """Проверяет, что увеличение количества товара на 1 единицу в корзине корректно удваивает итоговую стоимость."""
         main_page = MainPage(driver)
         cart_page = CartPage(driver)
 
-        # Предусловие внутри теста для полной независимости
         main_page.open()
         main_page.add_first_product_to_cart()
         main_page.get_cart_badge_count()

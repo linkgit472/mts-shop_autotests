@@ -7,6 +7,14 @@ from api_clients.shop_api import ShopAPIClient
 
 @pytest.fixture(scope="function")
 def driver():
+    """Инициализирует и настраивает экземпляр браузера Chrome для каждого теста.
+
+    Задает разрешение 1920x1080, отключает признаки автоматизации WebDriver
+    и подменяет User-Agent. После завершения теста закрывает браузер.
+
+    Yields:
+        WebDriver: Настроенный экземпляр Chrome WebDriver.
+    """
     options = Options()
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--disable-blink-features=AutomationControlled")
@@ -22,4 +30,9 @@ def driver():
 
 @pytest.fixture(scope="session")
 def api_client() -> ShopAPIClient:
+    """Создает единый экземпляр API-клиента интернет-магазина на всю тестовую сессию.
+
+    Returns:
+        ShopAPIClient: Инициализированный клиент с прогретой HTTP-сессией.
+    """
     return ShopAPIClient()
