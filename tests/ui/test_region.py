@@ -1,12 +1,15 @@
 import allure
+import pytest
 from selenium.webdriver.chrome.webdriver import WebDriver
 from pages.main_page import MainPage
 
 
 @allure.feature("UI Геолокация")
+@pytest.mark.ui
 class TestRegionUI:
     """Набор UI-тестов для проверки выбора и отображения региона пользователя."""
 
+    @allure.story("Выбор города пользователем")
     @allure.title("Смена города в шапке сайта")
     def test_change_city(self, driver: WebDriver) -> None:
         """Проверяет выбор нового города через меню геолокации и обновление названия региона в шапке."""

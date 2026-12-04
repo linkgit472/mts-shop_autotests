@@ -3,6 +3,10 @@
 
 Проект по автоматизации функционального UI- и API-тестирования публичной части интернет-магазина цифровой техники [shop.mts.ru](https://shop.mts.ru). Тесты не требуют авторизации по СМС/Email и полностью изолированы друг от друга.
 
+📋 **Документация проекта и тест-план в Yonote:** [Открыть страницу проекта](https://newjob-letsgo.yonote.ru/doc/test-plan-testirovanie-mts-internet-magazina-1WHMrayf8z)
+
+---
+
 ## 🛠 Стек технологий
 * **Язык программирования:** Python 3.11+
 * **Фреймворк тестирования:** Pytest
@@ -63,7 +67,7 @@ mts-shop_autotests/
 
 ### 1. Клонирование репозитория
 ```bash
-git clone https://github.com<твой-username>/mts-shop_autotests.git
+git clone https://github.com/linkgit472/mts-shop_autotests.git
 cd mts-shop_autotests
 ```
 
@@ -94,12 +98,12 @@ pytest
 
 **Запуск только UI-тестов:**
 ```bash
-pytest tests/ui
+pytest -m "ui"
 ```
 
 **Запуск только API-тестов:**
 ```bash
-pytest tests/api
+pytest -m "api"
 ```
 
 ---

@@ -4,11 +4,14 @@ from api_clients.shop_api import ShopAPIClient
 
 
 @allure.feature("API Интернет-магазина МТС")
+@allure.story("Поиск товаров")
 class TestShopAPI:
     """Набор автотестов для проверки API поиска товаров."""
 
     # ПОЗИТИВНЫЕ ПРОВЕРКИ
 
+    @pytest.mark.api
+    @allure.story("Позитивные сценарии")
     @allure.title("Поиск доступных товаров по валидному запросу ({query})")
     @pytest.mark.parametrize("query", ["iPhone", "Samsung"])
     def test_search_available_products(self, api_client: ShopAPIClient, query: str) -> None:
@@ -25,6 +28,8 @@ class TestShopAPI:
             items = body["success_response"]["items"]
             assert len(items) > 0, f"По запросу '{query}' не найдено ни одного товара"
 
+    @pytest.mark.api
+    @allure.story("Позитивные сценарии")
     @allure.title("Поиск по несуществующему запросу ({invalid_query}) возвращает пустой результат")
     @pytest.mark.parametrize("invalid_query", ["абракадабра999xyz"])
     def test_search_non_existent_product(self, api_client: ShopAPIClient, invalid_query: str) -> None:
@@ -41,6 +46,8 @@ class TestShopAPI:
                 f"Ожидался пустой success_response, получено: {body['success_response']}")
             assert body["error_backend"]["http_status_code"] == 406
 
+    @pytest.mark.api
+    @allure.story("Позитивные сценарии")
     @allure.title("Поиск товара с отображением недоступных позиций")
     def test_search_products_with_unavailable(self, api_client: ShopAPIClient) -> None:
         """Проверяет, что поиск с флагом showUnavailable=true корректно возвращает товары."""
@@ -58,6 +65,8 @@ class TestShopAPI:
 
     # НЕГАТИВНЫЕ ПРОВЕРКИ
 
+    @pytest.mark.api
+    @allure.story("Негативные сценарии")
     @allure.title("Поиск товара неподдерживаемым HTTP-методом ({method})")
     @pytest.mark.parametrize("method", ["POST", "DELETE"])
     def test_search_unsupported_method(self, api_client: ShopAPIClient, method: str) -> None:
@@ -69,6 +78,8 @@ class TestShopAPI:
                 f"Ожидался статус 405 для метода {method}, но получен {response.status_code}"
             )
 
+    @pytest.mark.api
+    @allure.story("Негативные сценарии")
     @allure.title("Поиск товара по несуществующему эндпоинту API")
     def test_search_non_existent_endpoint(self, api_client: ShopAPIClient) -> None:
         """Проверяет возврат ошибки 404 Not Found при обращении к несуществующему пути API."""
